@@ -77,12 +77,13 @@ em { font-weight: 500; }
 .community-ribbon { display: flex; align-items: center; justify-content: center; gap: clamp(28px, 4vw, 65px); background: var(--red); color: var(--cream); padding: 22px 25px; }
 .community-ribbon > span { font-family: var(--serif); font-size: 26px; white-space: nowrap; }
 .community-ribbon > svg { width: 25px; height: 25px; flex-shrink: 0; }
-.story { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 10%; padding-block: 114px 120px; }
-.story-image { position: relative; padding-right: 8px; }
+.story { display: grid; grid-template-columns: 1fr 1fr; grid-template-areas: "photo copy"; align-items: center; gap: 10%; padding-block: 114px 120px; }
+.story-image { grid-area: photo; position: relative; padding-right: 8px; }
 .story-image .photo-surface { aspect-ratio: 1239 / 1135; }
 .story-image figcaption { padding-top: 18px; text-align: center; }
 .section-label { font-size: 12px; margin-bottom: 22px; }
 .story h2 { font-size: clamp(64px, 5.8vw, 83px); line-height: .91; letter-spacing: -.03em; margin-bottom: 25px; }
+.story-copy { grid-area: copy; }
 .story-copy > p:not(.section-label) { color: var(--ink); line-height: 1.75; font-size: 14px; max-width: 390px; margin-top: 15px; }
 .text-link { display: inline-flex; gap: 30px; align-items: center; font-size: 13px; font-weight: 500; padding-bottom: 7px; border-bottom: 1px solid currentColor; }
 .text-link:hover { opacity: .75; }
@@ -222,7 +223,7 @@ em { font-weight: 500; }
   .community-ribbon { display: grid; grid-template-columns: 1fr 23px 1fr; gap: 15px 16px; padding: 20px 26px; text-align: center; }
   .community-ribbon > svg:nth-of-type(2) { display: none; }
   .community-ribbon > span { font-size: 24px; }
-  .story { display: flex; flex-direction: column-reverse; gap: 40px; padding-block: 60px; }
+  .story { display: flex; flex-direction: column; gap: 40px; padding-block: 60px; }
   .story-copy { width: 100%; }
   .story h2 { font-size: 65px; }
   .story-copy > p:not(.section-label) { font-size: 14px; }
@@ -806,17 +807,17 @@ em { font-weight: 500; }
 .album-heading { text-align: center; }
 .album-heading h2 { font-size: clamp(42px, 4.8vw, 68px); line-height: 1; letter-spacing: -.03em; }
 .album-heading p { margin-top: 16px; color: var(--ink); font-size: 14px; line-height: 1.6; }
-.album-prints { display: flex; align-items: flex-start; padding: 64px 64px 88px; overflow-x: auto; scrollbar-color: #15544266 transparent; scrollbar-width: thin; }
-.album-print { position: relative; flex: 0 0 24%; padding: 10px 10px 18px; background: #fffdf6; box-shadow: 2px 10px 22px #4e372326; transform: translateY(var(--album-drop)) rotate(var(--album-angle)); }
-.album-print + .album-print { margin-left: -8.8%; }
+.album-prints { display: flex; align-items: flex-start; padding: 64px clamp(36px, 4.5vw, 64px) 88px; overflow-x: auto; scrollbar-color: #15544266 transparent; scrollbar-width: thin; }
+.album-print { position: relative; flex: 0 0 18%; min-width: 0; padding: 10px 10px 18px; background: #fffdf6; box-shadow: 2px 10px 22px #4e372326; transform: translateY(var(--album-drop)) rotate(var(--album-angle)); }
+.album-print + .album-print { margin-left: -1.6%; }
 .album-print .photo-surface { aspect-ratio: 1; }
-.album-print figcaption { font-size: 19px; text-align: center; min-height: 68px; padding: 16px 4px 0; text-wrap: balance; }
-.album-print-1 { --album-angle: -12deg; --album-drop: 28px; --album-origin: 140%; --album-delay: 0ms; }
-.album-print-2 { --album-angle: -7deg; --album-drop: 8px; --album-origin: 85%; --album-delay: 50ms; }
+.album-print figcaption { font-size: 19px; text-align: center; min-height: 68px; padding: 16px min(1vw, 12px) 0; text-wrap: balance; }
+.album-print-1 { --album-angle: -8deg; --album-drop: 18px; --album-origin: 140%; --album-delay: 0ms; }
+.album-print-2 { --album-angle: -5deg; --album-drop: 6px; --album-origin: 85%; --album-delay: 50ms; }
 .album-print-3 { --album-angle: -2deg; --album-drop: 0px; --album-origin: 28%; --album-delay: 100ms; }
-.album-print-4 { --album-angle: 3deg; --album-drop: 0px; --album-origin: -28%; --album-delay: 150ms; }
-.album-print-5 { --album-angle: 8deg; --album-drop: 8px; --album-origin: -85%; --album-delay: 200ms; }
-.album-print-6 { --album-angle: 13deg; --album-drop: 28px; --album-origin: -140%; --album-delay: 250ms; }
+.album-print-4 { --album-angle: 2deg; --album-drop: 0px; --album-origin: -28%; --album-delay: 150ms; }
+.album-print-5 { --album-angle: 5deg; --album-drop: 6px; --album-origin: -85%; --album-delay: 200ms; }
+.album-print-6 { --album-angle: 8deg; --album-drop: 18px; --album-origin: -140%; --album-delay: 250ms; }
 .album-print:has(.photo-open:focus-visible) { z-index: 8; transform: translateY(-12px) rotate(0deg); }
 @media (prefers-reduced-motion: no-preference) {
   .album.scroll-reveal { opacity: 1; translate: none; }
@@ -836,7 +837,7 @@ em { font-weight: 500; }
   .album-print { flex-basis: 60%; scroll-snap-align: center; transform: rotate(-2deg); }
   .album-print:nth-child(even) { transform: rotate(2deg); }
   .album-print + .album-print { margin-left: 0; }
-  .album-print figcaption { font-size: 21px; }
+  .album-print figcaption { font-size: 21px; padding-inline: 4px; }
   .album.is-revealed .album-print { animation: none; }
 }
 @media (max-width: 600px) {
@@ -865,36 +866,32 @@ em { font-weight: 500; }
   .page-events .events, .page-photos .album { padding-top: 40px; }
 }
 
-/* The preview reads as one invitation: event status, then real memories. */
+/* Event empty state. */
 .events-empty { display: flex; align-items: center; gap: 28px; padding: 32px; text-align: left; border: 0; background: #e9eee2; }
 .events-empty > svg { width: 64px; height: 64px; flex: 0 0 64px; color: var(--red); }
 .events-empty h2 { font-size: 32px; line-height: 1.1; margin-bottom: 10px; }
 .events-empty p { font-size: 14px; margin-bottom: 16px; }
 .events-empty .text-link { color: var(--green); }
-.home-destinations .home-album-link { display: flex; align-items: center; gap: 24px; margin-top: 24px; padding: 20px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
-.album-mini { display: flex; flex: 0 0 118px; padding-left: 5px; }
-.album-mini img { width: 48px; height: 58px; object-fit: cover; border: 4px solid #fffdf6; border-bottom-width: 12px; box-shadow: 1px 3px 7px #4e372320; rotate: -9deg; }
-.album-mini img + img { margin-left: -14px; rotate: 3deg; }
-.album-mini img:last-child { rotate: 12deg; }
-.album-link-arrow { margin-left: auto; font-size: 24px; color: var(--red); }
-@media (prefers-reduced-motion: no-preference) {
-  .album-mini img, .album-link-arrow { transition: rotate 350ms cubic-bezier(.16, 1, .3, 1), translate 350ms cubic-bezier(.16, 1, .3, 1); }
-  .home-album-link:is(:hover, :focus-visible) .album-mini img:first-child { rotate: -15deg; translate: -3px 0; }
-  .home-album-link:is(:hover, :focus-visible) .album-mini img:last-child { rotate: 18deg; translate: 3px 0; }
-  .home-album-link:is(:hover, :focus-visible) .album-link-arrow { translate: 3px -3px; }
-}
 @media (max-width: 600px) {
   .events-empty { align-items: flex-start; gap: 16px; padding: 24px 20px; }
   .events-empty > svg { width: 32px; height: 32px; flex-basis: 32px; }
   .events-empty h2 { font-size: 27px; }
-  .home-destinations .home-album-link { gap: 16px; font-size: 13px; }
-  .album-mini { flex-basis: 92px; }
-  .album-mini img { width: 40px; height: 50px; }
 }
 
 /* Each destination owns its content; Home links onward without duplicating it. */
-.page-home .story { padding-bottom: 48px; }
-.home-destinations .home-album-link { margin-top: 0; }
+.page-home .story { padding-bottom: 56px; }
+.story h2 { max-width: 11ch; text-wrap: balance; }
+.story h2 em { display: block; }
+.story-copy > p { text-wrap: pretty; }
+.story .story-album-link { display: flex; justify-content: space-between; align-items: center; min-height: 44px; margin-top: 12px; border-color: var(--line); }
+.involvement { border-top: 1px dashed var(--line); }
+.involvement-link > span > span { font-size: 13px; line-height: 1.6; }
+@media (max-width: 600px) {
+  .page-home .story { gap: 28px; padding-block: 48px 44px; }
+  .story h2 { font-size: clamp(44px, 12vw, 62px); }
+  .story-image { padding-right: 0; }
+  .involvement h2 { font-size: clamp(44px, 12vw, 60px); }
+}
 .page-events .events { padding-bottom: 40px; }
 .event-host-link { padding-bottom: 64px; }
 

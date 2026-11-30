@@ -4,7 +4,7 @@ import { HeroPrints } from "./components/HeroPrints";
 import { EtchedSignature } from "./components/EtchedSignature";
 import { useEffect, useRef, useState } from "react";
 import { useScrollReveal } from "./hooks/useScrollReveal";
-import { imageUrl, links } from "./data/content";
+import { links } from "./data/content";
 import { Flower } from "./components/Flower";
 import { PhotoSpace } from "./components/PhotoSpace";
 import { PhotoGallery } from "./components/LazyPhotoGallery";
@@ -89,27 +89,22 @@ export function App() {
         </div>
 
         <section className="story wrap" id="our-story" aria-labelledby="story-heading">
-          <div className="story-image"><PhotoSpace {...galleryPhotos[2]} onOpen={() => setPhotoIndex(2)} tone="olive" /></div>
           <div className="story-copy">
-            <p className="section-label">Meet Bengalis of Philadelphia</p>
-            <h2 id="story-heading">There’s always<br />room for<br /><em>one more.</em></h2>
-            <p>We’re building a Bengali community in Philadelphia, rooted in Bangladesh and open to honorary Bengalis, too.</p>
-            <p>Think cha and adda, a walk around the city, or a good reason to get together. Whether you’re new to Philly or have called it home for years, you’re welcome here.</p>
-            <a className="text-link events-link" href={`${base}events/`}>Upcoming and Past events <span aria-hidden="true">↗</span></a>
+            <h2 id="story-heading">There’s always room for <em>one more.</em></h2>
+            <p>We’re a Bengali community in Philadelphia with roots in Bangladesh. Honorary Bengalis are welcome, too.</p>
+            <p>Come for cha and adda, a walk around the city, or a game night. Whether you’re new to Philly or have lived here for years, we’d love to meet you.</p>
+            <a className="text-link events-link" href={`${base}events/`}>Upcoming and past events <span aria-hidden="true">↗</span></a>
+          </div>
+          <div className="story-image">
+            <PhotoSpace {...galleryPhotos[2]} onOpen={() => setPhotoIndex(2)} tone="olive" />
+            <a className="text-link story-album-link" href={`${base}photos/`}>See more community photos <span aria-hidden="true">↗</span></a>
           </div>
         </section>
 
-        <div className="wrap home-destinations" aria-label="Explore BOP">
-          <a className="home-album-link" href={`${base}photos/`}>
-            <span className="album-mini" aria-hidden="true">{["BOP_Hike", "BOP_Game_Night", "BOP_Craft_Event"].map(name => <img key={name} src={imageUrl(`community/previews/${name}-480.webp`)} alt="" loading="lazy" />)}</span>
-            <span>Explore our community album</span><span className="album-link-arrow" aria-hidden="true">↗</span>
-          </a>
-        </div>
-
         <section className="involvement wrap" id="get-involved" aria-labelledby="involvement-heading">
           <Flower className="involvement-flower" />
-          <div className="involvement-copy"><p className="section-label">Help shape BOP</p><h2 id="involvement-heading">Bring an idea.<br /><em>Bring yourself.</em></h2><p>Know a good cha spot? Have a walk, game night, or gathering in mind? Help make it happen.</p></div>
-          <div className="involvement-actions"><a className="involvement-link" href={links.host}><span><strong>Open social host form</strong><span>Interested in hosting? Tell us through our Google Form.</span></span><span className="round-arrow" aria-hidden="true">↗</span></a><a className="involvement-link" href={links.email}><span><strong>Email an idea</strong><span>Have a gathering in mind? Send us an email.</span></span><span className="round-arrow" aria-hidden="true">↗</span></a></div>
+          <div className="involvement-copy"><h2 id="involvement-heading">Bring an idea.<br /><em>Bring yourself.</em></h2><p>Know a good spot for cha or a walk? Tell us what you have in mind.</p></div>
+          <div className="involvement-actions"><a className="involvement-link" href={links.host}><span><strong>Volunteer to host</strong><span>Tell us what you’d like to host.</span></span><span className="round-arrow" aria-hidden="true">↗</span></a><a className="involvement-link" href={links.email}><span><strong>Email an idea</strong><span>Suggest a place or something to do.</span></span><span className="round-arrow" aria-hidden="true">↗</span></a></div>
         </section>
 
         </>}
