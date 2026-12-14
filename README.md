@@ -24,6 +24,18 @@ npm run preview     # Preview the production build
 node --experimental-strip-types --test tests/*.test.mjs
 ```
 
+## Check local MCP tools
+
+The tools in `.tools/mcp` have their own lockfile. To check an update, run these commands from the repository root.
+
+```sh
+npm ci --prefix .tools/mcp --ignore-scripts
+npm ls --prefix .tools/mcp --all
+npm audit --prefix .tools/mcp
+```
+
+Pull requests that change the tools also check all three command-line entry points, run the site tests and build the static pages.
+
 ## Pages
 
 - `/`: hero prints, Our Story, ways to get involved, and links to Events and Photos.

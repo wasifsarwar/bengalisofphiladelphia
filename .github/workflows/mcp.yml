@@ -1,0 +1,42 @@
+name: Check MCP tooling
+on:
+  pull_request:
+    paths:
+      - '.tools/mcp/**'
+      - '.github/workflows/mcp.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Install and audit local tools
+        working-directory: .tools/mcp
+        run: |
+          npm ci --ignore-scripts --no-audit
+          npm ls --all
+          npm audit
+      - name: Check MCP entry points
+        working-directory: .tools/mcp
+        run: |
+          node_modules/.bin/context7-mcp --help
+          node_modules/.bin/playwright-mcp --help
+          node_modules/.bin/mcp-server-memory </dev/null
+      - name: Test and build the site without publishing
+        run: |
+          npm ci --no-audit
+          node --experimental-strip-types --test tests/*.test.mjs
+          npm run build
+          test -s dist/index.html
+          test -s dist/events/index.html
+          test -s dist/photos/index.html
